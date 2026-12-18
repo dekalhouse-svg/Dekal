@@ -1,0 +1,49 @@
+:root{--dekal-blue:#2563eb;--dekal-blue-dark:#1747ad;--dekal-ink:#17243b;--dekal-muted:#718096;--dekal-line:#e5eaf2;--dekal-bg:#f5f7fb}
+body{background:var(--dekal-bg);color:var(--dekal-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#header{background:#fff;color:var(--dekal-ink);padding:15px 28px;border-bottom:1px solid var(--dekal-line);box-shadow:0 2px 10px rgba(20,40,80,.035)}
+.dekal-admin-brand{display:flex;align-items:center;gap:11px}
+.dekal-admin-logo{width:38px;height:38px;border-radius:11px;background:var(--dekal-blue);color:white!important;display:grid;place-items:center;font-size:20px;font-weight:800;text-decoration:none}
+.dekal-admin-name{font-size:18px;font-weight:750;color:var(--dekal-ink)!important;text-decoration:none}
+.dekal-admin-brand span{display:block;color:var(--dekal-muted);font-size:11px;margin-top:2px}
+#branding{float:left}
+#user-tools{color:var(--dekal-muted);padding-top:10px}
+#user-tools a{color:var(--dekal-blue)!important}
+.dekal-top-links{display:flex;gap:9px;margin-left:24px}
+.dekal-top-links a{padding:8px 12px;border-radius:8px;background:#f0f5ff;color:var(--dekal-blue)!important;text-decoration:none;font-weight:650;font-size:12px}
+#content{padding:28px;max-width:1500px;margin:auto}
+#content h1{font-size:25px;font-weight:750;color:var(--dekal-ink);margin:4px 0 22px}
+.module,#changelist,.inline-group{border:1px solid var(--dekal-line);border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 3px 14px rgba(20,40,80,.035);margin-bottom:20px}
+.module caption,.module h2,#changelist-filter h2{background:#f7f9fd;color:#35445e;font-weight:700;border-bottom:1px solid var(--dekal-line);padding:13px 16px}
+.module table{width:100%}
+.module th,.module td{padding:13px 16px;border-bottom:1px solid #edf0f5}
+.module th a,.module td a{color:var(--dekal-blue)}
+a:link,a:visited{color:var(--dekal-blue)}
+.button,.submit-row input,.submit-row a,.object-tools a,.addlink,.changelink{border-radius:8px!important;padding:9px 14px!important;font-weight:650!important}
+.button.default,.submit-row input.default{background:var(--dekal-blue)!important}
+.button.default:hover,.submit-row input.default:hover{background:var(--dekal-blue-dark)!important}
+input,textarea,select,.vTextField,.vURLField,.vIntegerField{border:1px solid #dce3ee!important;border-radius:8px!important;padding:10px 11px!important;box-sizing:border-box;max-width:100%}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(37,99,235,.12);border-color:var(--dekal-blue)!important}
+.form-row{padding:15px 18px;border-bottom:1px solid #f0f2f6}
+fieldset.module{padding:0}
+fieldset.module h2{margin:0}
+fieldset .description{color:var(--dekal-muted);padding:12px 18px 0;font-size:12px}
+label{font-weight:650;color:#40516c}
+.help,.helptext{color:var(--dekal-muted)}
+.breadcrumbs{background:transparent;padding:13px 28px;color:var(--dekal-muted)}
+.breadcrumbs a{color:var(--dekal-blue)!important}
+#nav-sidebar{background:#fff;border-right:1px solid var(--dekal-line)}
+#nav-sidebar .current-model{background:#eff5ff}
+#nav-sidebar a{color:#41516b}
+#nav-sidebar .current-app .section:link{color:var(--dekal-blue)}
+#changelist .actions{padding:12px;background:#f8faff;border-bottom:1px solid var(--dekal-line)}
+#changelist table thead th{background:#f8faff}
+#changelist table tbody tr:hover{background:#f7faff}
+#changelist-filter{background:#fff;border:1px solid var(--dekal-line);border-radius:12px;padding:12px;margin-left:18px}
+#changelist-filter h2{border-radius:8px}
+.paginator{padding:14px}
+.dekal-status{display:inline-flex;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700}
+.dekal-status--on{background:#e8f7ef;color:#16834a}
+.dekal-status--off{background:#f0f2f5;color:#687386}
+.messagelist li{border-radius:9px;margin:0 0 10px;padding:12px 16px}
+.submit-row{background:#f7f9fd;border:1px solid var(--dekal-line);border-radius:11px;padding:14px}
+@media(max-width:767px){#header{padding:12px 15px}.dekal-top-links{clear:both;margin:12px 0 0;flex-wrap:wrap}#content{padding:17px 12px}#content h1{font-size:21px}.breadcrumbs{padding:10px 14px}#user-tools{float:none;text-align:left;padding:10px 0 0}#branding{float:none}#changelist-filter{margin:12px 0}#changelist{overflow-x:auto}.form-row{padding:12px}input,textarea,select{width:100%;max-width:100%}}
