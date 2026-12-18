@@ -107,6 +107,7 @@ def dashboard(request):
         "period": period,
         "labels": labels,
         "series": series,
+        "dashboard_chart_data": {"labels": labels, "series": series},
         "has_metrics": current.exists(),
         "connected": platforms.filter(is_connected=True).count(),
         "total": platforms.count(),
