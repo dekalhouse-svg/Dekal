@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} · Dekal{% endblock %}
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin-custom.css' %}">
+{% endblock %}
+{% block branding %}
+<div class="dekal-admin-brand">
+  <a href="{% url 'admin:index' %}" class="dekal-admin-logo">D</a>
+  <div><a href="{% url 'admin:index' %}" class="dekal-admin-name">Dekal</a><span>Administration générale</span></div>
+</div>
+{% endblock %}
+{% block nav-global %}
+<div class="dekal-top-links"><a href="/">Vue générale</a><a href="{% url 'admin:index' %}">Gestion des sources</a></div>
+{% endblock %}
