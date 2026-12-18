@@ -1,56 +1,14 @@
-{% load static %}<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dekal · Vue générale</title>
-<link rel="stylesheet" href="{% static 'app.css' %}">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-<aside class="sidebar">
-  <a class="brand" href="/"><span class="brand-mark">D</span>Dekal</a>
-  <div class="side-label">ESPACE FONDATEUR</div>
-  <a class="nav active" href="/">Vue générale</a>
-  <a class="nav" href="/control/">Gestion des sources</a>
-  <div class="side-bottom">Session sécurisée<a href="{% url 'logout' %}">Déconnexion</a></div>
-</aside>
-<main class="main">
-  <header class="topbar">
-    <div><div class="eyebrow">ADMINISTRATION GÉNÉRALE</div><h1>Vue générale</h1><p class="muted">Vue consolidée de l'ensemble de l'écosystème DEKAL HOUSE.</p></div>
-    <div class="user-chip">Fondateur</div>
-  </header>
-  <section class="toolbar">
-    <div><strong>Indicateurs globaux</strong><span class="muted small">Toutes les plateformes · comparaison avec la période précédente</span></div>
-    <div class="periods">
-      <a class="{% if period == '7' %}selected{% endif %}" href="?period=7">7 j</a>
-      <a class="{% if period == '30' %}selected{% endif %}" href="?period=30">30 j</a>
-      <a class="{% if period == '90' %}selected{% endif %}" href="?period=90">90 j</a>
-      <a class="{% if period == '365' %}selected{% endif %}" href="?period=365">1 an</a>
-    </div>
-  </section>
-  <section class="stats-grid">
-    <a class="stat-card stat-link" href="{% url 'metric_detail' 'visitors' %}?period={{ period }}"><span>Visiteurs</span><strong>{{ stats.visitors.value }}</strong><small>{{ stats.visitors.change|default:"—" }}% vs période précédente</small><i>Voir le détail</i></a>
-    <a class="stat-card stat-link" href="{% url 'metric_detail' 'unique' %}?period={{ period }}"><span>Visiteurs uniques</span><strong>{{ stats.unique.value }}</strong><small>{{ stats.unique.change|default:"—" }}% vs période précédente</small><i>Voir le détail</i></a>
-    <a class="stat-card stat-link" href="{% url 'metric_detail' 'users' %}?period={{ period }}"><span>Utilisateurs inscrits</span><strong>{{ stats.users.value }}</strong><small>{{ stats.users.change|default:"—" }}% vs période précédente</small><i>Voir le détail</i></a>
-    <a class="stat-card stat-link" href="{% url 'metric_detail' 'active' %}?period={{ period }}"><span>Utilisateurs actifs</span><strong>{{ stats.active.value }}</strong><small>{{ stats.active.change|default:"—" }}% vs période précédente</small><i>Voir le détail</i></a>
-    <a class="stat-card stat-link" href="{% url 'metric_detail' 'projects' %}?period={{ period }}"><span>Projets publiés</span><strong>{{ stats.projects.value }}</strong><small>{{ stats.projects.change|default:"—" }}% vs période précédente</small><i>Voir le détail</i></a>
-    <a class="stat-card stat-link" href="{% url 'metric_detail' 'developers' %}?period={{ period }}"><span>Développeurs</span><strong>{{ stats.developers.value }}</strong><small>{{ stats.developers.change|default:"—" }}% vs période précédente</small><i>Voir le détail</i></a>
-    <a class="stat-card stat-link" href="{% url 'metric_detail' 'reviews' %}?period={{ period }}"><span>Avis reçus</span><strong>{{ stats.reviews.value }}</strong><small>Avis des sources connectées</small><i>Voir le détail</i></a>
-  </section>
-  <section class="content-grid">
-    <article class="panel">
-      <div class="panel-head"><div><h2>Audience et croissance</h2><p class="muted small">Vue consolidée des visiteurs et utilisateurs inscrits</p></div></div>
-      {% if has_metrics %}<canvas id="growthChart"></canvas>{% else %}<div class="empty-state"><strong>Aucune donnée reçue</strong><p>Les statistiques apparaîtront ici dès que les plateformes transmettront leurs données.</p></div>{% endif %}
-    </article>
-    <article class="panel">
-      <div class="panel-head"><div><h2>Écosystème</h2><p class="muted small">État des sources de données</p></div><a href="/control/">Gérer les sources</a></div>
-      <div class="platform-summary"><strong>{{ connected }} / {{ total }}</strong><span>sources connectées</span></div>
-      {% for p in platforms %}<div class="platform-row"><span class="platform-dot {% if p.is_connected %}online{% endif %}"></span><div><strong>{{ p.name }}</strong><small>{{ p.public_url|default:"URL non renseignée" }}</small></div><em>{% if p.is_connected %}Connectée{% else %}À connecter{% endif %}</em></div>{% empty %}<div class="empty-state compact">Les plateformes seront listées ici après leur configuration.</div>{% endfor %}
-    </article>
-  </section>
-  <section class="panel note-panel"><strong>Une vue d'ensemble, pas un centre de gestion des plateformes</strong><p>Dekal rassemble les indicateurs globaux. Chaque plateforme conserve son administration, ses données détaillées et ses opérations de gestion. Les chiffres affichés dépendent uniquement des sources réellement connectées.</p></section>
-  <footer>DEKAL HOUSE · Administration générale</footer>
-</main>
-{{ dashboard_chart_data|json_script:"dashboard-data" }}
-<script src="{% static 'dashboard.js' %}"></script>
-</body></html>
+{% extends "base.html" %}
+{% block title %}Dekal · Vue générale{% endblock %}{% block page_title %}Vue générale{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Vue générale</h1><p>Vue d'ensemble de l'écosystème.</p></div><form class="period-select" method="get"><label for="period">Période</label><select id="period" name="period" onchange="this.form.submit()"><option value="7" {% if period == '7' %}selected{% endif %}>7 derniers jours</option><option value="30" {% if period == '30' %}selected{% endif %}>30 derniers jours</option><option value="90" {% if period == '90' %}selected{% endif %}>90 derniers jours</option><option value="365" {% if period == '365' %}selected{% endif %}>12 derniers mois</option></select></form></div>
+<section class="overview-grid">
+<a class="overview-card primary-card" href="{% url 'visits' %}?period={{ period }}"><span class="card-label">Visites</span><strong>{{ stats.visitors.value }}</strong><small>{% if stats.visitors.change is not None %}{{ stats.visitors.change }}%{% else %}—{% endif %} vs période précédente</small><span class="card-link">Détails</span></a>
+<a class="overview-card" href="{% url 'metric_detail' 'users' %}?period={{ period }}"><span class="card-label">Utilisateurs</span><strong>{{ stats.users.value }}</strong><small>{% if stats.users.change is not None %}{{ stats.users.change }}%{% else %}—{% endif %} vs période précédente</small><span class="card-link">Détails</span></a>
+<a class="overview-card" href="{% url 'platforms' %}"><span class="card-label">Projets</span><strong>{{ total_platforms }}</strong><small>{{ connected }} sources connectées</small><span class="card-link">Détails</span></a>
+<a class="overview-card" href="{% url 'reviews' %}?period={{ period }}"><span class="card-label">Avis</span><strong>{{ stats.reviews.value }}</strong><small>{% if stats.reviews.change is not None %}{{ stats.reviews.change }}%{% else %}—{% endif %} vs période précédente</small><span class="card-link">Détails</span></a>
+</section>
+<section class="panel chart-panel"><div class="section-head"><h2>Audience</h2><span>{{ period }} jours</span></div>{% if has_metrics %}<canvas id="growthChart"></canvas>{% else %}<div class="empty-state">Les données apparaîtront ici après connexion des sources.</div>{% endif %}</section>
+<section class="panel"><div class="section-head"><h2>Projets suivis</h2><a class="text-link" href="{% url 'platforms' %}">Tout voir</a></div><div class="project-list">{% for p in platforms %}<a class="project-row" href="{% url 'platform_edit' p.id %}"><span class="project-mark">{{ p.name|slice:":1"|upper }}</span><span class="project-name">{{ p.name }}<small>{{ p.public_url|default:"URL non renseignée" }}</small></span><span class="status-dot {% if p.is_connected %}on{% endif %}"></span></a>{% empty %}<div class="empty-state">Aucun projet ajouté.</div>{% endfor %}</div></section>
+{% endblock %}
+{% block scripts %}{{ dashboard_chart_data|json_script:"dashboard-data" }}<script>(()=>{const el=document.getElementById("growthChart");if(!el||!window.Chart)return;const d=JSON.parse(document.getElementById("dashboard-data").textContent);new Chart(el,{type:"line",data:{labels:d.labels,datasets:[{label:"Visites",data:d.series.map(x=>x.visitors),borderColor:"#2563eb",backgroundColor:"rgba(37,99,235,.09)",fill:true,tension:.35},{label:"Utilisateurs",data:d.series.map(x=>x.users),borderColor:"#0f9f83",tension:.35}]},options:{responsive:true,plugins:{legend:{position:"bottom"}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});})();</script>{% endblock %}
