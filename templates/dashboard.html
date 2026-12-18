@@ -51,6 +51,6 @@
   <section class="panel note-panel"><strong>Une vue d'ensemble, pas un centre de gestion des plateformes</strong><p>Dekal rassemble les indicateurs globaux. Chaque plateforme conserve son administration, ses données détaillées et ses opérations de gestion. Les chiffres affichés dépendent uniquement des sources réellement connectées.</p></section>
   <footer>DEKAL HOUSE · Administration générale</footer>
 </main>
-<script id="dashboard-chart-data" type="application/json">{{ {"labels": labels, "series": series}|json_script:"dashboard-data" }}</script>
+{{ dashboard_chart_data|json_script:"dashboard-data" }}
 <script src="{% static 'dashboard.js' %}"></script>
 </body></html>
