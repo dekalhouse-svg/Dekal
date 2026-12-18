@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Dekal · Projet{% endblock %}{% block page_title %}{% if editing %}Modifier un projet{% else %}Ajouter un projet{% endif %}{% endblock %}
+{% block content %}<div class="page-heading"><div><h1>{% if editing %}Modifier le projet{% else %}Ajouter un projet{% endif %}</h1><p>Renseigne les informations de la plateforme.</p></div><a class="text-link" href="{% url 'platforms' %}">Retour aux projets</a></div>
+<form method="post" class="panel custom-form">{% csrf_token %}{% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}<div class="form-grid">
+<div class="field"><label for="{{ form.name.id_for_label }}">Nom du projet</label>{{ form.name }}{{ form.name.errors }}</div>
+<div class="field"><label for="{{ form.slug.id_for_label }}">Identifiant</label>{{ form.slug }}<small>Utilisé par la source pour transmettre ses statistiques.</small>{{ form.slug.errors }}</div>
+<div class="field"><label for="{{ form.public_url.id_for_label }}">Adresse publique</label>{{ form.public_url }}{{ form.public_url.errors }}</div>
+<div class="field"><label for="{{ form.admin_url.id_for_label }}">Lien d'administration</label>{{ form.admin_url }}<small>Facultatif. L'administration reste indépendante.</small>{{ form.admin_url.errors }}</div></div><div class="form-actions"><button class="primary-button" type="submit">Enregistrer</button><a class="secondary-button" href="{% url 'platforms' %}">Annuler</a></div></form>{% endblock %}
