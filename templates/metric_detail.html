@@ -1,57 +1,9 @@
-{% load static %}<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dekal · {{ metric_label }}</title>
-<link rel="stylesheet" href="{% static 'app.css' %}">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-<aside class="sidebar">
-  <a class="brand" href="/"><span class="brand-mark">D</span>Dekal</a>
-  <div class="side-label">ESPACE FONDATEUR</div>
-  <a class="nav" href="/">Vue générale</a>
-  <a class="nav" href="/control/">Gestion des sources</a>
-  <div class="side-bottom">Session sécurisée<a href="{% url 'logout' %}">Déconnexion</a></div>
-</aside>
-<main class="main">
-  <a class="back-link" href="/?period={{ period }}">← Retour à la vue générale</a>
-  <header class="topbar detail-heading">
-    <div><div class="eyebrow">ANALYSE GLOBALE</div><h1>{{ metric_label }}</h1><p class="muted">{{ description }} Données regroupées depuis toutes les plateformes.</p></div>
-    <div class="user-chip">Fondateur</div>
-  </header>
-  <section class="toolbar">
-    <div><strong>Détail de l'indicateur</strong><span class="muted small">Total consolidé et répartition par plateforme</span></div>
-    <div class="periods">
-      <a class="{% if period == '7' %}selected{% endif %}" href="?period=7">7 j</a>
-      <a class="{% if period == '30' %}selected{% endif %}" href="?period=30">30 j</a>
-      <a class="{% if period == '90' %}selected{% endif %}" href="?period=90">90 j</a>
-      <a class="{% if period == '365' %}selected{% endif %}" href="?period=365">1 an</a>
-    </div>
-  </section>
-  <section class="detail-total-grid">
-    <article class="detail-total"><span>Total toutes plateformes</span><strong>{{ total }}</strong><small>{% if change is not None %}{{ change }}% vs période précédente{% else %}Pas de comparaison antérieure disponible{% endif %}</small></article>
-    <article class="detail-total"><span>Plateformes connectées</span><strong>{{ connected }} / {{ total_platforms }}</strong><small>Sources actuellement configurées</small></article>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><div><h2>Évolution sur la période</h2><p class="muted small">{{ metric_label }} par plateforme</p></div></div>
-    {% if has_metrics %}<canvas id="metricChart"></canvas>{% else %}<div class="empty-state"><strong>Aucune donnée disponible</strong><p>Aucune statistique n'a encore été reçue pour cette période.</p></div>{% endif %}
-  </section>
-  <section class="panel">
-    <div class="panel-head"><div><h2>Répartition par plateforme</h2><p class="muted small">Valeurs enregistrées pendant la période sélectionnée</p></div></div>
-    <div class="platform-metric-list">
-      {% for row in platform_rows %}
-      <article class="platform-metric-card">
-        <div class="platform-metric-top"><div><span class="platform-dot {% if row.platform.is_connected %}online{% endif %}"></span><strong>{{ row.platform.name }}</strong></div><em>{% if row.platform.is_connected %}Connectée{% else %}Non connectée{% endif %}</em></div>
-        <strong class="platform-metric-value">{{ row.value }}</strong>
-        <div class="platform-metric-bottom"><span>{% if row.has_data %}{% if row.change is not None %}{{ row.change }}% vs période précédente{% else %}Données disponibles{% endif %}{% else %}Aucune donnée sur cette période{% endif %}</span><a href="{{ row.platform.public_url|default:'#' }}" {% if row.platform.public_url %}target="_blank" rel="noopener"{% endif %}>Ouvrir la plateforme</a></div>
-      </article>
-      {% empty %}<div class="empty-state compact">Aucune plateforme n'est encore enregistrée.</div>{% endfor %}
-    </div>
-  </section>
-  <section class="panel note-panel"><strong>À propos de ces chiffres</strong><p>Cette page présente uniquement des statistiques agrégées transmises par les plateformes. Pour consulter les informations détaillées ou gérer les utilisateurs, ouvre l'administration de la plateforme concernée.</p></section>
-  <footer>DEKAL HOUSE · Administration générale</footer>
-</main>
-{{ chart_data|json_script:"metric-chart-data" }}
-<script src="{% static 'dashboard.js' %}"></script>
-</body></html>
+{% extends "base.html" %}
+{% block title %}Dekal · {{ metric_label }}{% endblock %}{% block page_title %}{{ metric_label }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>{{ metric_label }}</h1><p>Vue consolidée par projet.</p></div><form class="period-select" method="get"><label for="period">Période</label><select id="period" name="period" onchange="this.form.submit()"><option value="7" {% if period == '7' %}selected{% endif %}>7 derniers jours</option><option value="30" {% if period == '30' %}selected{% endif %}>30 derniers jours</option><option value="90" {% if period == '90' %}selected{% endif %}>90 derniers jours</option><option value="365" {% if period == '365' %}selected{% endif %}>12 derniers mois</option></select></form></div>
+<section class="detail-summary"><article class="overview-card primary-card"><span class="card-label">Total</span><strong>{{ total }}</strong><small>{% if change is not None %}{{ change }}%{% else %}—{% endif %} vs période précédente</small></article><article class="overview-card"><span class="card-label">Projets suivis</span><strong>{{ platform_rows|length }}</strong><small>Sources configurées</small></article></section>
+<section class="panel chart-panel"><div class="section-head"><h2>Évolution</h2></div>{% if has_metrics %}<canvas id="metricChart"></canvas>{% else %}<div class="empty-state">Aucune donnée pour cette période.</div>{% endif %}</section>
+<section class="panel"><div class="section-head"><h2>Par projet</h2></div><div class="metric-project-grid">{% for row in platform_rows %}<article class="metric-project"><div class="project-row-head"><span class="project-mark">{{ row.platform.name|slice:":1"|upper }}</span><strong>{{ row.platform.name }}</strong><span class="status-dot {% if row.platform.is_connected %}on{% endif %}"></span></div><strong class="metric-value">{{ row.value }}</strong><small>{% if row.change is not None %}{{ row.change }}%{% else %}—{% endif %} vs période précédente</small></article>{% empty %}<div class="empty-state">Aucun projet enregistré.</div>{% endfor %}</div></section>
+{% endblock %}
+{% block scripts %}{{ chart_data|json_script:"metric-chart-data" }}<script>const el=document.getElementById("metricChart");if(el&&window.Chart){const d=JSON.parse(document.getElementById("metric-chart-data").textContent);new Chart(el,{type:"line",data:d,options:{responsive:true,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom"}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});}</script>{% endblock %}
