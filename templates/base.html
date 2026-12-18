@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Dekal{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'app.css' %}">
+<link rel="stylesheet" href="{% static 'admin-custom.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head><body class="dekal-app">
+<div class="app-shell">
+<aside class="app-sidebar" id="appSidebar">
+  <a class="app-brand" href="/"><span class="brand-symbol">D</span><span>Dekal</span></a>
+  <div class="nav-caption">ESPACE FONDATEUR</div>
+  <nav class="app-nav">
+    <a class="{% if active == 'overview' %}active{% endif %}" href="/"><span class="nav-icon">⌂</span>Vue générale</a>
+    <a class="{% if active == 'visits' %}active{% endif %}" href="{% url 'visits' %}"><span class="nav-icon">◷</span>Visites</a>
+    <a class="{% if active == 'users' %}active{% endif %}" href="{% url 'metric_detail' 'users' %}"><span class="nav-icon">◎</span>Utilisateurs</a>
+    <a class="{% if active == 'projects' %}active{% endif %}" href="{% url 'platforms' %}"><span class="nav-icon">▦</span>Projets</a>
+    <a class="{% if active == 'developers' %}active{% endif %}" href="{% url 'metric_detail' 'developers' %}"><span class="nav-icon">◇</span>Développeurs</a>
+    <a class="{% if active == 'reviews' %}active{% endif %}" href="{% url 'reviews' %}"><span class="nav-icon">☆</span>Avis</a>
+  </nav>
+  <div class="sidebar-bottom"><a href="{% url 'logout' %}">Se déconnecter</a></div>
+</aside>
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+<div class="app-main">
+<header class="app-topbar">
+  <button class="hamburger" id="menuToggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  <div class="topbar-page">{% block page_title %}Vue générale{% endblock %}</div>
+  <div class="founder-chip"><span class="founder-avatar">F</span><span>Fondateur</span></div>
+</header>
+<main class="page-content">{% block content %}{% endblock %}</main>
+</div></div>
+<script src="{% static 'dashboard.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body></html>
